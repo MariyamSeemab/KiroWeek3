@@ -25,7 +25,7 @@ export const Globe3D: React.FC<Globe3DProps> = ({
   const [isLoaded, setIsLoaded] = useState(false);
   const [error, setError] = useState<string | null>(null);
   
-  const { aircraft, ui, terminalAreas } = useAppStore();
+  const { aircraft, terminalAreas } = useAppStore();
 
   useEffect(() => {
     if (!mountRef.current) return;

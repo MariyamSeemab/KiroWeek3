@@ -51,7 +51,7 @@ export interface WeatherAlert {
 }
 
 export class WeatherService {
-  private static readonly API_KEY = 'demo'; // In production, use real API key
+  // private static readonly API_KEY = 'demo'; // In production, use real API key
   private static readonly BASE_URL = 'https://api.open-meteo.com/v1';
   private static cache = new Map<string, { data: WeatherData; expiry: number }>();
   
@@ -152,7 +152,7 @@ export class WeatherService {
   /**
    * Calculate bird-related risk factors from weather
    */
-  private static calculateBirdRiskFactors(current: any, forecast: any[]): WeatherData['birdRiskFactors'] {
+  private static calculateBirdRiskFactors(current: any, _forecast: any[]): WeatherData['birdRiskFactors'] {
     // Migration favorability (good weather = more birds)
     let migrationFavorability = 5; // Base level
     

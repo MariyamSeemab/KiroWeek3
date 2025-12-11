@@ -60,7 +60,7 @@ self.onmessage = (event: MessageEvent<WorkerMessage>) => {
         break;
 
       default:
-        sendError(`Unknown message type: ${message.type}`);
+        sendError(`Unknown message type: ${(message as any).type}`);
     }
   } catch (error) {
     const errorMessage = error instanceof Error ? error.message : String(error);
