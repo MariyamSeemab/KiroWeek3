@@ -74,7 +74,10 @@ self.onmessage = (event: MessageEvent<WorkerMessage>) => {
  */
 self.onerror = (error) => {
   console.error('Worker uncaught error:', error);
-  sendError(`Worker uncaught error: ${error.message || 'Unknown error'}`);
+  const errorMessage = typeof error === 'string' ? error : 
+                      (error instanceof ErrorEvent && error.message) ? error.message : 
+                      'Unknown error';
+  sendError(`Worker uncaught error: ${errorMessage}`);
 };
 
 /**
@@ -244,7 +247,11 @@ function getAvianDensity(latitude: number, longitude: number): number {
       continue;
     }
 
-    const [lon, lat] = feature.geometry.coordinates;
+    const coords = feature.geometry.coordinates;
+    if (!Array.isArray(coords) || coords.length < 2) {
+      continue;
+    }
+    const [lon, lat] = coords as [number, number];
     const distance = calculateDistance(latitude, longitude, lat, lon);
     
     if (distance <= searchRadius * 60) { // Convert degrees to nautical miles
