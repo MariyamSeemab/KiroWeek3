@@ -1,0 +1,85 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-84.4, 33.6]
+      },
+      "properties": {
+        "densityScore": 7.5,
+        "meanAltitude": 5000,
+        "phenology": {
+          "startDate": "2025-03-01T00:00:00Z",
+          "peakDate": "2025-04-15T00:00:00Z",
+          "endDate": "2025-05-31T00:00:00Z"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-118.4, 33.9]
+      },
+      "properties": {
+        "densityScore": 6.2,
+        "meanAltitude": 4500,
+        "phenology": {
+          "startDate": "2025-03-15T00:00:00Z",
+          "peakDate": "2025-05-01T00:00:00Z",
+          "endDate": "2025-06-15T00:00:00Z"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-87.9, 41.9]
+      },
+      "properties": {
+        "densityScore": 8.3,
+        "meanAltitude": 5500,
+        "phenology": {
+          "startDate": "2025-04-01T00:00:00Z",
+          "peakDate": "2025-05-15T00:00:00Z",
+          "endDate": "2025-06-30T00:00:00Z"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-97.0, 32.9]
+      },
+      "properties": {
+        "densityScore": 5.8,
+        "meanAltitude": 4800,
+        "phenology": {
+          "startDate": "2025-03-10T00:00:00Z",
+          "peakDate": "2025-04-25T00:00:00Z",
+          "endDate": "2025-06-10T00:00:00Z"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-73.8, 40.6]
+      },
+      "properties": {
+        "densityScore": 9.1,
+        "meanAltitude": 6000,
+        "phenology": {
+          "startDate": "2025-04-05T00:00:00Z",
+          "peakDate": "2025-05-20T00:00:00Z",
+          "endDate": "2025-07-05T00:00:00Z"
+        }
+      }
+    }
+  ]
+}

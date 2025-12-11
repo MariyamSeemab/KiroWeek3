@@ -1,0 +1,147 @@
+[
+  {
+    "id": "canada-goose",
+    "commonName": "Canada Goose",
+    "scientificName": "Branta canadensis",
+    "family": "Anatidae",
+    "size": "large",
+    "weight": 5.5,
+    "wingspan": 1.8,
+    "flightAltitude": {
+      "min": 0,
+      "max": 9000,
+      "typical": 1000
+    },
+    "strikeRisk": "very-high",
+    "seasonality": {
+      "spring": "high",
+      "summer": "medium",
+      "fall": "very-high",
+      "winter": "medium"
+    },
+    "habitat": ["wetlands", "grasslands", "urban-parks"],
+    "flockSize": {
+      "min": 2,
+      "max": 100,
+      "typical": 15
+    },
+    "behavior": "migratory",
+    "damageCategory": "severe"
+  },
+  {
+    "id": "mallard",
+    "commonName": "Mallard",
+    "scientificName": "Anas platyrhynchos",
+    "family": "Anatidae",
+    "size": "medium",
+    "weight": 1.2,
+    "wingspan": 0.9,
+    "flightAltitude": {
+      "min": 0,
+      "max": 6500,
+      "typical": 400
+    },
+    "strikeRisk": "high",
+    "seasonality": {
+      "spring": "high",
+      "summer": "medium",
+      "fall": "high",
+      "winter": "low"
+    },
+    "habitat": ["wetlands", "ponds", "rivers"],
+    "flockSize": {
+      "min": 2,
+      "max": 50,
+      "typical": 8
+    },
+    "behavior": "migratory",
+    "damageCategory": "moderate"
+  },
+  {
+    "id": "european-starling",
+    "commonName": "European Starling",
+    "scientificName": "Sturnus vulgaris",
+    "family": "Sturnidae",
+    "size": "small",
+    "weight": 0.08,
+    "wingspan": 0.39,
+    "flightAltitude": {
+      "min": 0,
+      "max": 3000,
+      "typical": 150
+    },
+    "strikeRisk": "very-high",
+    "seasonality": {
+      "spring": "high",
+      "summer": "high",
+      "fall": "very-high",
+      "winter": "high"
+    },
+    "habitat": ["urban-areas", "agricultural-fields", "airports"],
+    "flockSize": {
+      "min": 10,
+      "max": 10000,
+      "typical": 100
+    },
+    "behavior": "resident",
+    "damageCategory": "moderate"
+  },
+  {
+    "id": "rock-pigeon",
+    "commonName": "Rock Pigeon",
+    "scientificName": "Columba livia",
+    "family": "Columbidae",
+    "size": "medium",
+    "weight": 0.5,
+    "wingspan": 0.68,
+    "flightAltitude": {
+      "min": 0,
+      "max": 6000,
+      "typical": 300
+    },
+    "strikeRisk": "high",
+    "seasonality": {
+      "spring": "high",
+      "summer": "high",
+      "fall": "high",
+      "winter": "high"
+    },
+    "habitat": ["urban-areas", "airports", "buildings"],
+    "flockSize": {
+      "min": 5,
+      "max": 200,
+      "typical": 25
+    },
+    "behavior": "resident",
+    "damageCategory": "moderate"
+  },
+  {
+    "id": "bald-eagle",
+    "commonName": "Bald Eagle",
+    "scientificName": "Haliaeetus leucocephalus",
+    "family": "Accipitridae",
+    "size": "very-large",
+    "weight": 6.3,
+    "wingspan": 2.3,
+    "flightAltitude": {
+      "min": 0,
+      "max": 10000,
+      "typical": 1000
+    },
+    "strikeRisk": "very-high",
+    "seasonality": {
+      "spring": "medium",
+      "summer": "high",
+      "fall": "medium",
+      "winter": "medium"
+    },
+    "habitat": ["waterways", "forests", "coastal-areas"],
+    "flockSize": {
+      "min": 1,
+      "max": 5,
+      "typical": 1
+    },
+    "behavior": "resident-migratory",
+    "damageCategory": "catastrophic"
+  }
+]

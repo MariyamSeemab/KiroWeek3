@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="/manifest.json" />
+    
+    <!-- PWA Meta Tags -->
+    <meta name="theme-color" content="#00d4ff" />
+    <meta name="background-color" content="#1a1a2e" />
+    <meta name="display" content="standalone" />
+    <meta name="orientation" content="any" />
+    
+    <!-- iOS PWA Support -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Aero-Aviary" />
+    <link rel="apple-touch-icon" href="/icon-192.png" />
+    
+    <!-- Windows PWA Support -->
+    <meta name="msapplication-TileColor" content="#1a1a2e" />
+    <meta name="msapplication-TileImage" content="/icon-192.png" />
+    
+    <!-- SEO and Social -->
+    <meta name="description" content="Real-time bird strike risk analysis dashboard for aviation safety. Monitor weather, track aircraft, and assess avian collision risks." />
+    <meta name="keywords" content="aviation, bird strike, risk analysis, weather, aircraft tracking, flight safety" />
+    <meta name="author" content="Aero-Aviary Team" />
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="Aero-Aviary - Bird Strike Risk Dashboard" />
+    <meta property="og:description" content="Real-time bird strike risk analysis for aviation safety" />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="/icon-512.png" />
+    
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Aero-Aviary Dashboard" />
+    <meta name="twitter:description" content="Real-time bird strike risk analysis for aviation safety" />
+    <meta name="twitter:image" content="/icon-512.png" />
+    
+    <title>🦅 Aero-Aviary - Bird Strike Risk Dashboard</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    
+    <!-- Service Worker Registration -->
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js')
+            .then((registration) => {
+              console.log('SW registered: ', registration);
+              
+              // Listen for updates
+              registration.addEventListener('updatefound', () => {
+                const newWorker = registration.installing;
+                newWorker.addEventListener('statechange', () => {
+                  if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+                    // New version available
+                    if (confirm('New version available! Reload to update?')) {
+                      window.location.reload();
+                    }
+                  }
+                });
+              });
+            })
+            .catch((registrationError) => {
+              console.log('SW registration failed: ', registrationError);
+            });
+        });
+        
+        // Listen for messages from service worker
+        navigator.serviceWorker.addEventListener('message', (event) => {
+          console.log('Message from SW:', event.data);
+          
+          if (event.data.type === 'SYNC_COMPLETE') {
+            console.log('Background sync completed');
+          }
+        });
+      }
+      
+      // PWA Install Prompt
+      let deferredPrompt;
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        
+        // Show install button or banner
+        const installBanner = document.createElement('div');
+        installBanner.innerHTML = `
+          <div style="position: fixed; top: 0; left: 0; right: 0; background: #00d4ff; color: #1a1a2e; padding: 10px; text-align: center; z-index: 9999;">
+            <span>📱 Install Aero-Aviary for offline access and better performance!</span>
+            <button onclick="installPWA()" style="margin-left: 10px; padding: 5px 10px; background: #1a1a2e; color: white; border: none; border-radius: 4px; cursor: pointer;">Install</button>
+            <button onclick="this.parentElement.parentElement.remove()" style="margin-left: 5px; padding: 5px 10px; background: transparent; color: #1a1a2e; border: 1px solid #1a1a2e; border-radius: 4px; cursor: pointer;">Later</button>
+          </div>
+        `;
+        document.body.appendChild(installBanner);
+      });
+      
+      // Install PWA function
+      window.installPWA = async () => {
+        if (deferredPrompt) {
+          deferredPrompt.prompt();
+          const { outcome } = await deferredPrompt.userChoice;
+          console.log(`User response to install prompt: ${outcome}`);
+          deferredPrompt = null;
+          
+          // Remove install banner
+          const banner = document.querySelector('[style*="position: fixed"]');
+          if (banner) banner.remove();
+        }
+      };
+    </script>
+    
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
